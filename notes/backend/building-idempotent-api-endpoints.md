@@ -1,5 +1,5 @@
         # Building Idempotent API Endpoints
-        > **Date:** 2026-11-02 | **Category:** Backend | **Confidence:** ⭐⭐⭐
+        > **Date:** 2026-12-25 | **Category:** Backend | **Confidence:** ⭐⭐
 
         ## Why I'm Looking Into This
         Production incident last week exposed a gap in my understanding.
@@ -7,11 +7,12 @@
 
         ## Core Idea
 
-```sql
--- Running total
-SELECT date, amount,
-       SUM(amount) OVER (ORDER BY date) AS running_total
-FROM   transactions;
+```python
+import hashlib, hmac
+
+def verify_webhook(payload: bytes, signature: str, secret: str) -> bool:
+    expected = hmac.new(secret.encode(), payload, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(f'sha256={expected}', signature)
 ```
 
 
@@ -34,3 +35,7 @@ FROM   transactions;
         ## Links
         - [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices)
         - [PostgreSQL Docs](https://www.postgresql.org/docs/)
+
+
+---
+*Last updated: 2026-12-25T15:04:10.297089Z*
